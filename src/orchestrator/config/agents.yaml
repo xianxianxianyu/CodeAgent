@@ -1,0 +1,41 @@
+# Agent Client Protocol
+version: 1
+agents:
+  - id: claude_code
+    role: main
+    transport: acp
+    command: "claude"
+    args: ["--acp"]
+    env: {}
+    strengths:
+      - planning
+      - architecture
+      - refactor
+      - debugging
+    preferred_stages: [S1, S2, S3, S4, S6]
+    writable: true
+
+  - id: codex_cli
+    role: secondary
+    transport: acp
+    command: "codex"
+    args: ["--acp"]
+    env: {}
+    strengths:
+      - detail_check
+      - review
+      - patching
+    preferred_stages: [S1, S2, S5]
+    writable: false
+
+  - id: gemini_cli
+    role: specialist
+    transport: acp
+    command: "gemini"
+    args: ["--acp"]
+    env: {}
+    strengths:
+      - frontend
+      - ui
+    preferred_stages: [S4]
+    writable: true

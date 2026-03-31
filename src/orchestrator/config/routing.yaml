@@ -1,0 +1,31 @@
+stage_rules:
+  S1_WHAT_DRAFT:
+    proposal_agents: [main, secondary]
+    summarizer: main
+  S2_HOW_DRAFT:
+    proposal_agents: [main, secondary]
+    summarizer: main
+  S3_TASK_PLANNING:
+    proposal_agents: [main]
+    summarizer: main
+  S4_PHASE_EXECUTION:
+    executor: main
+    task_routing: enabled
+  S5_PHASE_REVIEW:
+    reviewer_agents: [secondary]
+  S6_CLOSEOUT:
+    proposal_agents: [main]
+    summarizer: main
+
+task_routing:
+  frontend:
+    preferred: gemini_cli
+    fallback: claude_code
+  architecture:
+    preferred: claude_code
+    fallback: codex_cli
+  review:
+    preferred: codex_cli
+  detail_completion:
+    preferred: codex_cli
+    fallback: claude_code
